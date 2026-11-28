@@ -320,10 +320,13 @@
       // },
 
       // Configure one of the supported SMS providers: `twilio`, `twilio_verify`, `messagebird`, `textlocal`, `vonage`.
+      // Float (local): o Supabase só habilita login por telefone com um provedor ligado.
+      // Valores de desenvolvimento — nenhum SMS é enviado (confirmação desligada e
+      // contas criadas pelo servidor). Em produção, configure um provedor real.
       "twilio": {
-        "enabled": false,
-        "account_sid": "",
-        "message_service_sid": "",
+        "enabled": true,
+        "account_sid": "local-dev-placeholder",
+        "message_service_sid": "local-dev-placeholder",
         // DO NOT commit your Twilio auth token to git. Use environment variable substitution instead:
         "auth_token": "env(SUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN)"
       }

@@ -21,7 +21,9 @@ Público inclui menores de idade (LGPD, ECA Digital). Stack definida no `CLAUDE.
 
 3. **Login por e-mail ou telefone + senha.** Senha com 8+ caracteres, letras e números
    (validado no Zod e no Supabase). Telefone normalizado para E.164 (+55 por padrão).
-   Envio de SMS (verificação/recuperação) fica para quando houver provedor configurado.
+   O Supabase só habilita login por telefone com um provedor de SMS ligado — mesmo sem
+   enviar SMS. No ambiente local usamos valores fictícios do Twilio (`supabase/config.jsonc`);
+   **em produção é preciso configurar um provedor real** (Twilio, Vonage etc.).
 
 4. **Permissões no banco.** Papel e status vivem em `profiles`; políticas RLS usam
    funções `SECURITY DEFINER` no schema `private` (não exposto pela API).
