@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Float — tokens de design (padrão shadcn/ui).
+ * Primária: azul-violeta calmo. Contraste mínimo AA em todas as combinações
+ * texto/fundo usadas pelos componentes.
+ */
+:root {
+  --radius: 0.625rem;
+
+  --background: oklch(0.985 0.003 265);
+  --foreground: oklch(0.21 0.03 265);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.03 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.03 265);
+
+  --primary: oklch(0.5 0.2 275);
+  --primary-foreground: oklch(0.985 0.005 275);
+  --secondary: oklch(0.955 0.015 275);
+  --secondary-foreground: oklch(0.28 0.06 275);
+  --muted: oklch(0.955 0.008 265);
+  --muted-foreground: oklch(0.47 0.03 265);
+  --accent: oklch(0.94 0.03 275);
+  --accent-foreground: oklch(0.28 0.08 275);
+  --destructive: oklch(0.55 0.21 25);
+  --destructive-foreground: oklch(0.985 0 0);
+  --success: oklch(0.52 0.13 155);
+  --warning: oklch(0.62 0.15 70);
+
+  --border: oklch(0.9 0.01 265);
+  --input: oklch(0.88 0.012 265);
+  --ring: oklch(0.5 0.2 275);
+
+  /* Trilho de navegação (escuro, estilo Slack/Discord) */
+  --rail: oklch(0.24 0.05 275);
+  --rail-foreground: oklch(0.86 0.03 275);
+  --rail-active: oklch(0.36 0.1 275);
+  --rail-active-foreground: oklch(0.99 0 0);
+
+  /* Barra lateral contextual */
+  --sidebar: oklch(0.965 0.008 270);
+  --sidebar-foreground: oklch(0.3 0.03 265);
+  --sidebar-border: oklch(0.9 0.01 265);
+}
+
+.dark {
+  --background: oklch(0.18 0.02 265);
+  --foreground: oklch(0.95 0.01 265);
+  --card: oklch(0.22 0.025 265);
+  --card-foreground: oklch(0.95 0.01 265);
+  --popover: oklch(0.22 0.025 265);
+  --popover-foreground: oklch(0.95 0.01 265);
+
+  --primary: oklch(0.72 0.14 275);
+  --primary-foreground: oklch(0.18 0.04 275);
+  --secondary: oklch(0.28 0.03 270);
+  --secondary-foreground: oklch(0.95 0.01 265);
+  --muted: oklch(0.26 0.02 265);
+  --muted-foreground: oklch(0.72 0.02 265);
+  --accent: oklch(0.3 0.05 275);
+  --accent-foreground: oklch(0.95 0.01 265);
+  --destructive: oklch(0.65 0.2 25);
+  --destructive-foreground: oklch(0.15 0 0);
+  --success: oklch(0.7 0.14 155);
+  --warning: oklch(0.78 0.14 75);
+
+  --border: oklch(0.32 0.02 265);
+  --input: oklch(0.34 0.02 265);
+  --ring: oklch(0.72 0.14 275);
+
+  --rail: oklch(0.14 0.02 270);
+  --rail-foreground: oklch(0.8 0.02 270);
+  --rail-active: oklch(0.32 0.08 275);
+  --rail-active-foreground: oklch(0.99 0 0);
+
+  --sidebar: oklch(0.2 0.02 265);
+  --sidebar-foreground: oklch(0.88 0.01 265);
+  --sidebar-border: oklch(0.3 0.02 265);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-rail: var(--rail);
+  --color-rail-foreground: var(--rail-foreground);
+  --color-rail-active: var(--rail-active);
+  --color-rail-active-foreground: var(--rail-active-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* Foco sempre visível para navegação por teclado. */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
